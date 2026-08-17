@@ -1,15 +1,8 @@
 Evaluate features introduced in this release
 
-### TEST CASES
-
-| #   | OBJECTIVE | INPUT | EXPECTED RESULTS | OBSERVED |
-| --- | --------- | ----- | ---------------- | -------- |
-| 1   |  test         |  test     |      test            |   tes       |
-
-
 TEST 1 - Recover project is triggered when after unintentional application close
 
-When application is closed unintentionally, upon startup, the application will detect that it was closed unexpectedly and prompt the user to recover the last open state, even if no project was saved
+When application is closed unintentionally, upon startup, the application will detect that it was closed unexpectedly and prompt the user to recover the last open state.
 
 ```markdown
 
@@ -24,7 +17,9 @@ Complexity: 2
 
 * open LFS
 * load a .ply
-* wait 
+* save the project
+* use the transform tools to move the .ply - this will trigger "autosave"
+* kill the application (using taskmanager on windows or kill
 ```
 
 TEST 2 - Recover project is NOT triggered when after intentional application close
@@ -81,6 +76,22 @@ Complexity: 2
 * wait 
 ```
 
+TEST 5 - Application asks for save project upon exit
+
+<DESCRIPTION>
+
+```markdown
+Refs: <!-- Refer to the issue that this test plan item is testing. -->
+
+- [ ] linux
+- [ ] windows
+
+Complexity: 2
+
+---
+
+<!-- Please write your test here. -->
+```
 
 TEST <NUBMER> - <TITLE>
 
