@@ -25,8 +25,6 @@ Tested application: 4c84ad27
 | [TEST 17](#test-17---transformations-on-splats-are-saved-and-restored) | transformations on splats are saved and restored | 🟢 | - |
 
 
-
----
 ---
 
 ### TEST 1 - Recover project is triggered after unintentional application close
@@ -243,7 +241,7 @@ Complexity: 2
 
 When working in a project, it should be possible to save different versions of the project using different file names.
 
-Refs: https://github.com/MrNeRF/LichtFeld-Studio/issues/1647
+Refs: [#1647](https://github.com/MrNeRF/LichtFeld-Studio/issues/1647)
 
 Complexity: 2
 
@@ -263,7 +261,7 @@ Complexity: 2
 
 When loading a project through the "recent projects" list, when the .licht file is no longer present, the application should inform the user that the project file was not found and present user with option to "remove from recent list" or "cancel opening".
 
-Refs: 
+Refs: [#1654](https://github.com/MrNeRF/LichtFeld-Studio/issues/1654)
 
 Complexity: 2
 
@@ -289,7 +287,7 @@ The user is able to select a new directory for the data.  Relocation should be t
 the application will inform the user what data element (image, mask, point cloud, etc...) did not match the expected path.
 
 
-Refs: 
+Refs: [#1656](https://github.com/MrNeRF/LichtFeld-Studio/issues/1656)
 
 Complexity: 2
 
@@ -313,7 +311,7 @@ Complexity: 2
 when no project is loaded yet, some menu items should be disabled
 * compact project
 
-Refs: 
+Refs: [#1657](https://github.com/MrNeRF/LichtFeld-Studio/issues/1657)
 
 Complexity: 2
 
