@@ -1,9 +1,3 @@
-## LichtFeld Studio Test Plan
-
-Ensure that previously developed and tested software still performs after change.
-
-### .licht Format
-
 Evaluate features introduced in this release
 
 ### TEST CASES
@@ -28,10 +22,69 @@ Complexity: 2
 
 ---
 
-<!-- Please write your test here. -->
+* open LFS
+* load a .ply
+* wait 
 ```
 
 TEST 2 - Recover project is NOT triggered when after intentional application close
+
+When application is closed intentionally, upon loading a project, the application will not prompt the user to recover the last open state - the user has intentionally NOT saved the project and thus should not be prompted with the "recover" dialog.
+
+```markdown
+Refs: <!-- Refer to the issue that this test plan item is testing. -->
+
+- [ ] linux
+- [ ] windows
+
+Complexity: 2
+
+---
+
+<!-- Please write your test here. -->
+```
+
+TEST 3 - Application asks for save project upon exit
+
+When user has been working inside LFS, when the application is closed, the application will prompt the user that changes have been made to the project and asks the user if they want to save or discard the project state, or cancel the exit operation.
+
+```markdown
+Refs: <!-- Refer to the issue that this test plan item is testing. -->
+
+- [ ] linux
+- [ ] windows
+
+Complexity: 2
+
+---
+
+<!-- Please write your test here. -->
+```
+
+TEST 4 - Recover project is triggered when after unintentional application close, even when no project was saved previously
+
+When application is closed unintentionally, upon startup, the application will detect that it was closed unexpectedly and prompt the user to recover the last open state, even if no project was saved before.
+
+```markdown
+
+Refs: <!-- Refer to the issue that this test plan item is testing. -->
+
+- [ ] linux
+- [ ] windows
+
+Complexity: 2
+
+---
+
+* open LFS
+* load a .ply
+* wait 
+```
+
+
+TEST <NUBMER> - <TITLE>
+
+<DESCRIPTION>
 
 ```markdown
 Refs: <!-- Refer to the issue that this test plan item is testing. -->
