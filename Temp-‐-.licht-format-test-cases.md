@@ -248,6 +248,28 @@ Complexity: 2
 * load the previously saved project
 * choose file, save project as, and choose "project_2.licht" in the same directory
 
+--- 
+
+### TEST 12 - .licht must save camera training state - 2 
+
+After saving a project with training data, user must be able to start training.
+
+Refs: 
+
+Complexity: 2
+
+* open LFS
+* load a dataset folder and import the dataset
+* disable the first camera for training
+* hide the third camera from the view
+* save the project
+* close LFS
+* open LFS
+* load the previously saved project
+* verify the camera state of the first and third camera - first camera should be disabled, second camera should be hidden
+
+
+
 
 
 TEST TEMPLATE
