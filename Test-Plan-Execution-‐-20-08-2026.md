@@ -3,28 +3,27 @@ LichtFeld Studio Version: 9f1138b2
 
 
 ## Test Case Overview
-🔴 🟢
+🔴 🟢 🟠
 
 | Test Case | Summary | Result | Notes |
 | --- | --- | --- | --- |
-| [LICHT001](#licht001---recover-project-is-triggered-after-unintentional-application-close) | Recover project is triggered after unintentional application close | - | - |
-| [LICHT002](#licht002---recover-project-is-not-triggered-when-after-intentional-application-close) | Recover project is NOT triggered when after intentional application close | - | - |
-| [LICHT003](#licht003---application-asks-for-save-project-upon-exit) | Application asks for save project upon exit | - | - |
-| [LICHT004](#licht004---recover-project-is-triggered-when-after-unintentional-application-close-even-when-no-project-was-saved-previously) | Recover project is triggered when after unintentional application close, even when no project was saved previously | - | - |
-| [LICHT005](#licht005---start-training-after-saving-project) | Start training after saving project | - | - |
-| [LICHT006](#licht006---resume-training-after-saving-project) | Resume training after saving project | - | - |
-| [LICHT007](#licht007---dont-autosave-a-project-when-stopping-training) | Dont autosave a project when stopping training | - | - |
-| [LICHT008](#licht008---licht-must-save-camera-training-state) | .licht must save camera training state | - | - |
-| [LICHT009](#licht009---application-saves-checkpoint-to-seperate-files) | application saves checkpoint to seperate files | - | - |
-| [LICHT010](#licht010---training-parameters-are-retained-when-restoring-a-project) | training parameters are retained when restoring a project | - | - |
-| [LICHT011](#licht011---saving-multiple-projects-in-the-same-directory) | saving multiple projects in the same directory | - | - |
-| [LICHT012](#licht012---opening-a-project-file-that-is-no-longer-present-should-inform-the-user) | opening a project file that is no longer present should inform the user | - | - |
-| [LICHT013](#licht013---opening-a-project-with-a-dataset-that-is-no-longer-present-should-inform-the-user) | opening a project with a dataset that is no longer present should inform the user | - | - |
-| [LICHT014](#licht014---when-no-project-is-loaded-yet-some-menu-items-should-be-disabled) | when no project is loaded yet, some menu items should be disabled | - | - |
-| [LICHT015](#licht015---the-panel-layout-and-view-is-saved-and-restored) | the panel layout and view is saved and restored | - | - |
-| [LICHT016](#licht016---selection-groups-and-related-selections-are-saved-and-restored) | selection groups and related selections are saved and restored | - | - |
-| [LICHT017](#licht017---transformations-on-splats-are-saved-and-restored) | transformations on splats are saved and restored | - | - |
-| [LICHT018](#licht018---licht-format-can-store-mesh-objedcts) | .licht format can store mesh objedcts | - | - |
+| [LICHT001](#licht001---recover-project-is-triggered-after-unintentional-application-close) | Recover project is triggered after unintentional application close | 🟠 | The dialog shows, but information should be more clear.  We are not opening a project, which the dialog seems to imply.  Make the message "LichtFeld Studio closed unexpectedly but and has detected a recovery file".  "recover" and "open saved" as options.  Add a third option - "skip and create new". |
+| [LICHT002](#licht002---recover-project-is-not-triggered-when-after-intentional-application-close) | Recover project is NOT triggered when after intentional application close | 🟢 | - |
+| [LICHT003](#licht003---application-asks-for-save-project-upon-exit) | Application asks for save project upon exit | 🟢 | - |
+| [LICHT004](#licht004---recover-project-is-triggered-when-after-unintentional-application-close-even-when-no-project-was-saved-previously) | Recover project is triggered when after unintentional application close, even when no project was saved previously | 🔴 | - |
+| [LICHT005](#licht005---start-training-after-saving-project) | Start training after saving project | 🟢 | - |
+| [LICHT006](#licht006---resume-training-after-saving-project) | Resume training after saving project | 🟢 | - |
+| [LICHT007](#licht007---dont-autosave-a-project-when-stopping-training) | Dont autosave a project when stopping training | 🟠 | There is a popup, see discord for clarification |
+| [LICHT008](#licht008---licht-must-save-camera-training-state) | .licht must save camera training state | 🟠 | only saved when training is started, camera enabled/disabled is reset when training is reset |
+| [LICHT010](#licht010---training-parameters-are-retained-when-restoring-a-project) | training parameters are retained when restoring a project | 🟢 | - |
+| [LICHT011](#licht011---saving-multiple-projects-in-the-same-directory) | saving multiple projects in the same directory | 🟠 | save to new file works, overwriting an existing file does not work |
+| [LICHT012](#licht012---opening-a-project-file-that-is-no-longer-present-should-inform-the-user) | opening a project file that is no longer present should inform the user | 🟢 | - |
+| [LICHT013](#licht013---opening-a-project-with-a-dataset-that-is-no-longer-present-should-inform-the-user) | opening a project with a dataset that is no longer present should inform the user | 🟢 | - |
+| [LICHT014](#licht014---when-no-project-is-loaded-yet-some-menu-items-should-be-disabled) | when no project is loaded yet, some menu items should be disabled | 🟢 | - |
+| [LICHT015](#licht015---the-panel-layout-and-view-is-saved-and-restored) | the panel layout and view is saved and restored | 🟢 | - |
+| [LICHT016](#licht016---selection-groups-and-related-selections-are-saved-and-restored) | selection groups and related selections are saved and restored | 🟢 | - |
+| [LICHT017](#licht017---transformations-on-splats-are-saved-and-restored) | transformations on splats are saved and restored | 🟢 | - |
+| [LICHT018](#licht018---licht-format-can-store-mesh-objedcts) | .licht format can store mesh objedcts | 🟢 | - |
 | [LICHT019](#licht019---save-project-after-recovery) | save project after recovery | - | - |
 
 ---
