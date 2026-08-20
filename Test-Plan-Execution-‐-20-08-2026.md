@@ -187,7 +187,7 @@ Complexity: 3
 
 When loading a project file, the .licht format must save and restore the proper camera state (enabled/disabled, visible/hidden)
 
-Refs: 
+Refs: [#1684](https://github.com/MrNeRF/LichtFeld-Studio/issues/1684)
 
 Complexity: 2
 
