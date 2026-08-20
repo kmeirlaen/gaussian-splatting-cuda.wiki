@@ -79,10 +79,19 @@ Refs: <!-- Refer to the issue that this test plan item is testing. -->
 
 Complexity: 1
 
+#### 003.01
 * open LFS
 * load a .ply
-* close the application
+* close the application using the red cross top right
 * application will prompt the user to "save, discord or cancel" 
+
+#### 003.02
+* open LFS
+* load a .ply
+* close the application using "file, quit" from the menu
+* application will prompt the user to "save, discord or cancel" 
+
+
 
 ---
 
@@ -145,11 +154,9 @@ Complexity: 2
 
 ---
 
-### LICHT007 - Dont autosave a project when stopping training - ABSOLETE
+### LICHT007 - Dont autosave a project when stopping training
 
 After stopping a training, the application must not autosave the project in order to avoid unintentional overwriting of projects.
-
-ABSOLETE - application will now ask for overwriting intentionally but with confirmation of the user - covered in different test case
 
 Refs: [#1644](https://github.com/MrNeRF/LichtFeld-Studio/issues/1644) 
 
@@ -157,12 +164,14 @@ Complexity: 3
 
 * open LFS
 * load a dataset folder and import the dataset
+* save the project
 * start training
 * pause training at step 2000
 * save the project
-* close LFS
+* close LFS - choose "stop and save"
 * open LFS
 * load the previously saved project
+* confirm the steps are at 2000
 * go to the "training" tab and press "reset" training
 * after reset is completed, press "start training" 
 * pause training at step 1000
@@ -182,6 +191,18 @@ Refs:
 
 Complexity: 2
 
+####008.01
+* open LFS
+* load a dataset folder and import the dataset
+* disable the first camera for training
+* hide the third camera from the view
+* save the project
+* close LFS
+* open LFS
+* load the previously saved project
+* verify the camera state of the first and third camera - first camera should be disabled, second camera should be hidden
+
+####008.02
 * open LFS
 * load a dataset folder and import the dataset
 * disable the first camera for training
@@ -194,14 +215,11 @@ Complexity: 2
 * load the previously saved project
 * verify the camera state of the first and third camera - first camera should be disabled, second camera should be hidden
 
-
 ---
 
 ### LICHT009 - application saves checkpoint to seperate files - ABSOLETE
 
 When performing a training, the application allows defining of automated "checkpoints" that are saved to a seperate files from which training can be resumed.
-
-ABSOLETE - no longer saves in different files, everything is stored in the .licht format, covered in other test
 
 Refs: [#1648](https://github.com/MrNeRF/LichtFeld-Studio/issues/1648)
 
@@ -235,6 +253,18 @@ Refs:
 
 Complexity: 2
 
+####010.01
+* open LFS
+* load a dataset folder and import the dataset
+* change the default training paramters
+* save the project
+* close LFS
+* open LFS
+* load the previously saved project
+* go to the "training" tab and verify the training parameters match the values as set when the project was saved
+* start/resume training
+
+####010.02
 * open LFS
 * load a dataset folder and import the dataset
 * change the default training paramters
@@ -257,15 +287,38 @@ Refs: [#1647](https://github.com/MrNeRF/LichtFeld-Studio/issues/1647)
 
 Complexity: 2
 
+####011.01 - to a new file
+
 * open LFS
 * load a dataset folder and import the dataset
+* save the project as "project.licht" in a location outside the normal "output" map
 * start training
 * pause training
-* save the project as "project.licht"
+* stop training
+* save the project
 * close LFS
 * open LFS
-* load the previously saved project
+* load the previously saved project "project.licht"
 * choose file, save project as, and choose "project_2.licht" in the same directory
+* close LFS
+
+####011.01 to an existing file
+* open LFS
+* load a dataset folder and import the dataset
+* save the project as "project.licht" in a location outside the normal "output" map
+* start training
+* pause training
+* stop training
+* save the project
+* close LFS
+* open LFS
+* load the previously saved project "project.licht"
+* choose file, save project as, and choose "project_2.licht" in the same directory
+* close LFS
+* load the previously saved project "project.licht"
+* choose file, save project as, and choose "project_2.licht" in the same directory - choose to overwrite
+* close LFS
+
 
 ---
 
@@ -464,11 +517,11 @@ Complexity: 2
 * confirm that the application prompts to recover the last known state
 * use recover
 * confirm that the recovery is the state when killing the application
-* use file-save to save the project
+* use file-save to save the project to a new file/location
 * close LFS
 * open LFS
 * confirm LFS opens normally
-* load saved the project
+* load the newly saved the project
 * confirm that the project is the state when saved
 
 ---
