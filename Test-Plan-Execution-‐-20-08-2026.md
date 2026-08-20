@@ -24,7 +24,7 @@ LichtFeld Studio Version: 9f1138b2
 | [LICHT017](#licht017---transformations-on-splats-are-saved-and-restored) | transformations on splats are saved and restored | 🟢 | - |
 | [LICHT018](#licht018---licht-format-can-store-mesh-objedcts) | .licht format can store mesh objedcts | 🟢 | - |
 | [LICHT019](#licht019---save-project-after-recovery) | save project after recovery | 🟢 | - |
-| [LICTH020](#licth020---recover-project-should-not-trigger-when-closing-normally) | recover project should not trigger when closing normally | 🔴 | Can be stuck in a loop |
+| [LICTH020](#licth020---recover-project-should-not-trigger-when-closing-normally) | recover project should not trigger when closing normally | 🔴 | Can be stuck in a loop - after dismissing the (escape) the current dialog and closing the applicatin properly, the asks again for a restore (we already dismissed the choice to recover, no need to ask again) |
 | [LICHT021](#licht021---application-asks-for-save-project-when-a-new-dataset-load-is-triggered-and-current-project-is-dirty) | Application asks for save project when a new dataset load is triggered and current project is "dirty" | 🔴 | When new dataset is dragged into LFS, it does not ask to save the previous project |
 | [LICHT022](#licht022---saved-project-is-visible-in-recent-projects) | saved project is visible in "Recent projects" | 🟢 | - |
 | [LICHT023](#licht023---application-asks-for-stop-and-save-project-when-exiting-application-while-training-is-in-progress) | Application asks for "stop and save project" when exiting application while training is in progress | 🟢 | - |
