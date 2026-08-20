@@ -191,7 +191,7 @@ Refs:
 
 Complexity: 2
 
-####008.01
+#### 008.01
 * open LFS
 * load a dataset folder and import the dataset
 * disable the first camera for training
@@ -202,7 +202,7 @@ Complexity: 2
 * load the previously saved project
 * verify the camera state of the first and third camera - first camera should be disabled, second camera should be hidden
 
-####008.02
+#### 008.02
 * open LFS
 * load a dataset folder and import the dataset
 * disable the first camera for training
@@ -253,7 +253,7 @@ Refs:
 
 Complexity: 2
 
-####010.01
+#### 010.01
 * open LFS
 * load a dataset folder and import the dataset
 * change the default training paramters
@@ -264,7 +264,7 @@ Complexity: 2
 * go to the "training" tab and verify the training parameters match the values as set when the project was saved
 * start/resume training
 
-####010.02
+#### 010.02
 * open LFS
 * load a dataset folder and import the dataset
 * change the default training paramters
@@ -287,7 +287,7 @@ Refs: [#1647](https://github.com/MrNeRF/LichtFeld-Studio/issues/1647)
 
 Complexity: 2
 
-####011.01 - to a new file
+#### 011.01 - to a new file
 
 * open LFS
 * load a dataset folder and import the dataset
@@ -302,7 +302,7 @@ Complexity: 2
 * choose file, save project as, and choose "project_2.licht" in the same directory
 * close LFS
 
-####011.01 to an existing file
+#### 011.01 to an existing file
 * open LFS
 * load a dataset folder and import the dataset
 * save the project as "project.licht" in a location outside the normal "output" map
