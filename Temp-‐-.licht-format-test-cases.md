@@ -1,8 +1,7 @@
 Evaluate features introduced in this release
 
 ## Test Case Overview
-🔴 Fail
-🟢 Pass
+🔴 🟢
 
 | Test Case | Summary | Result | Notes |
 | --- | --- | --- | --- |
@@ -17,6 +16,14 @@ Evaluate features introduced in this release
 | [TEST 9](#test-9---application-saves-checkpoint-to-seperate-files) | application saves checkpoint to seperate files | - | - |
 | [TEST 10](#test-10---training-parameters-are-retained-when-restoring-a-project) | training parameters are retained when restoring a project | - | - |
 | [TEST 11](#test-11---saving-multiple-projects-in-the-same-directory) | saving multiple projects in the same directory | - | - |
+| [TEST 12](#test-12---opening-a-project-file-that-is-no-longer-present-should-inform-the-user) | opening a project file that is no longer present should inform the user | - | - |
+| [TEST 13](#test-13---opening-a-project-with-a-dataset-that-is-no-longer-present-should-inform-the-user) | opening a project with a dataset that is no longer present should inform the user | - | - |
+| [TEST 14](#test-14---when-no-project-is-loaded-yet-some-menu-items-should-be-disabled) | when no project is loaded yet, some menu items should be disabled | - | - |
+| [TEST 15](#test-15---the-panel-layout-and-view-is-saved-and-restored) | the panel layout and view is saved and restored | - | - |
+| [TEST 16](#test-16---selection-groups-and-related-selections-are-saved-and-restored) | selection groups and related selections are saved and restored | - | - |
+| [TEST 17](#test-17---transformations-on-splats-are-saved-and-restored) | transformations on splats are saved and restored | - | - |
+| [TEST 18](#test-18---licht-format-can-store-mesh-objedcts) | .licht format can store mesh objedcts | - | - |
+| [TEST 19](#test-19---save-project-after-recovery) | save project after recovery | - | - |
 
 ---
 
@@ -234,7 +241,7 @@ Complexity: 2
 
 When working in a project, it should be possible to save different versions of the project using different file names.
 
-Refs: https://github.com/MrNeRF/LichtFeld-Studio/issues/1647
+Refs: [#1647](https://github.com/MrNeRF/LichtFeld-Studio/issues/1647)
 
 Complexity: 2
 
@@ -248,27 +255,209 @@ Complexity: 2
 * load the previously saved project
 * choose file, save project as, and choose "project_2.licht" in the same directory
 
---- 
+---
 
-### TEST 12 - .licht must save camera training state - 2 
+### TEST 12 - opening a project file that is no longer present should inform the user
 
-After saving a project with training data, user must be able to start training.
+When loading a project through the "recent projects" list, when the .licht file is no longer present, the application should inform the user that the project file was not found and present user with option to "remove from recent list" or "cancel opening".
+
+Refs: [#1654](https://github.com/MrNeRF/LichtFeld-Studio/issues/1654)
+
+Complexity: 2
+
+* open LFS
+* load a dataset folder and import the dataset
+* start training
+* pause training
+* save the project as "project.licht"
+* close LFS
+* remove or rename project.licht
+* open LFS
+* confirm the "open recent" contains the "project.licht" reference in the correct path
+* open the "project.licht" from the path using the "open recent" menu
+* confirm a dialog is presented to the user: "remove from recent list" or "cancel opening"
+
+
+---
+
+### TEST 13 - opening a project with a dataset that is no longer present should inform the user
+
+When loading a project with training data, when the training data is no longer present at the referenced location, the application should inform the user upon opening the file and ask to relocate the dataset.  
+The user is able to select a new directory for the data.  Relocation should be the folder containing the missing data in the same folder structure vs the required data.  If the folder structure does not match,
+the application will inform the user what data element (image, mask, point cloud, etc...) did not match the expected path.
+
+
+Refs: [#1656](https://github.com/MrNeRF/LichtFeld-Studio/issues/1656)
+
+Complexity: 2
+
+* open LFS
+* load a dataset folder and import the dataset
+* start training
+* pause training
+* save the project as "project.licht"
+* close LFS
+* rename the dataset folder
+* open LFS
+* load the previously saved "project.licht"
+* confirm the application informs the user that not all training data could be loaded
+* confirm the application gives the options to "locate dataset" or "cancel" the opening of the .licht project file
+* after locating the dataset, application can resume training
+
+---
+
+### TEST 14 - when no project is loaded yet, some menu items should be disabled
+
+when no project is loaded yet, some menu items should be disabled
+* compact project
+
+Refs: [#1657](https://github.com/MrNeRF/LichtFeld-Studio/issues/1657)
+
+Complexity: 2
+
+* open LFS
+* confirm "compact project" is disabled
+* load a dataset folder and import the dataset
+* save the project
+* confirm "compact project" is enabled
+* choose file, new project and start a new project
+* confirm "compact project" is disabled
+* close LFS
+
+* open LFS
+* confirm "compact project" is disabled
+* load a .licht project file
+* confirm "compact project" is enabled
+* close LFS
+
+---
+
+### TEST 15 - the panel layout and view is saved and restored
+
+when a project is saved and then loaded again, the camera view and panel layout that existed are restored upon opening the project.
 
 Refs: 
 
 Complexity: 2
 
 * open LFS
-* load a dataset folder and import the dataset
-* disable the first camera for training
-* hide the third camera from the view
+* load a .ply
+* rotate to a different view (other than the default view)
+* from the default panel layout, increase the size of the right side panel
+* click the "histogram" icon in the tools panel on the left
+* from the toolbar, click the first pictogram (selection) and from the middle top panel, select "color picker"
+* from render view toolbar, select "gaussian rings"
 * save the project
 * close LFS
+
 * open LFS
-* load the previously saved project
-* verify the camera state of the first and third camera - first camera should be disabled, second camera should be hidden
+* open the saved project
+* confirm the view is restored to the same view than the one at the time of saving
+* confirm the right panel restores the size to the size at the time of saving
+* confirm the histogram panel is restored to the size at the time of saving
+* confirm the color picker tool is active
+* confirm the view is "gaussian rings"
+* close LFS
+
+---
+
+### TEST 16 - selection groups and related selections are saved and restored
+
+when a project is saved and then loaded again, the selection groups and related selections are saved and restored upon opening the project.
+
+Refs: 
+
+Complexity: 2
+
+* open LFS
+* load a .ply
+* in the selection group panel, create 2 additional selection group (3 in total)
+* select group 1 and make a selection (red)
+* select group 2 and make a selection (green)
+* select group 3 and make a selection (blue)
+* save the project
+* close LFS
+
+* open LFS
+* open the saved project
+* confirm the selection groups are restored
+* confirm the selections restored with their proper colors
+* close LFS
+
+---
+
+### TEST 17 - transformations on splats are saved and restored
+
+when manipulating .ply data and saving a project, the related transformations are saved and restored up opening the project.
+
+Refs: 
+
+Complexity: 2
+
+* open LFS
+* load a .ply
+* add a crop box - dont apply it
+* use the transform tools to move the splat away from the starting position
+* use the transform tools to rotate the splat out of the starting position
+* save the project
+* close LFS
+
+* open LFS
+* open the saved project
+* confirm the crop box is present
+* confirm that the cropbox can be applied
+* confirm splat is in the position and rotation as saved
+* reset the splat transformation - confirm the splat is positioned in its original position and rotation
+* close LFS
+
+---
+
+### TEST 18 - .licht format can store mesh objedcts
+
+LichtFeld can be used to view meshes. These meshes can be stored in the .licht format.
+
+Refs: 
+
+Complexity: 2
 
 
+* open LFS
+* load a .obj
+* save the project
+* close LFS
+
+* open LFS
+* open the saved project
+* confirm the .obj is present
+* close LFS
+
+
+---
+
+### TEST 19 - save project after recovery
+
+After recovery of a project, check if the project can be saved again normally.
+
+Refs: 
+
+Complexity: 2
+
+
+* open LFS
+* load a .ply
+* save the project
+* use the transform tools to move the .ply - this should trigger "autosave"
+* force quit the application externally
+* open the applcation
+* confirm that the application prompts to recover the last known state
+* use recover
+* confirm that the recovery is the state when killing the application
+* use file-save to save the project
+* close LFS
+* open LFS
+* confirm LFS opens normally
+* load saved the project
+* confirm that the project is the state when saved
 
 
 
