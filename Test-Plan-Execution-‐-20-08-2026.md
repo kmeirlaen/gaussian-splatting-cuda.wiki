@@ -7,7 +7,7 @@ LichtFeld Studio Version: 9f1138b2
 
 | Test Case | Summary | Result | Notes |
 | --- | --- | --- | --- |
-| [LICHT001](#licht001---recover-project-is-triggered-after-unintentional-application-close) | Recover project is triggered after unintentional application close | 🟠 | The dialog shows, but information should be more clear.  We are not opening a project, which the dialog seems to imply.  Make the message "LichtFeld Studio closed unexpectedly but and has detected a recovery file".  "recover" and "open saved" as options.  Add a third option - "skip and create new". |
+| [LICHT001](#licht001---recover-project-is-triggered-after-unintentional-application-close) | Recover project is triggered after unintentional application close | 🟠 | The dialog shows, but information should be more clear.  We are not opening a project, which the dialog seems to imply.  Make the message "LichtFeld Studio closed unexpectedly and has detected a recovery file".  Provide "recover" and "open saved" as options.  Add a third option - "skip and create new". Also, when pressing escape on the dialog and closing the application, upon re-open of the application, the dialog shows again (even though this was a clean close) |
 | [LICHT002](#licht002---recover-project-is-not-triggered-when-after-intentional-application-close) | Recover project is NOT triggered when after intentional application close | 🟢 | - |
 | [LICHT003](#licht003---application-asks-for-save-project-upon-exit) | Application asks for save project upon exit | 🟢 | - |
 | [LICHT004](#licht004---recover-project-is-triggered-when-after-unintentional-application-close-even-when-no-project-was-saved-previously) | Recover project is triggered when after unintentional application close, even when no project was saved previously | 🔴 | - |
@@ -24,7 +24,15 @@ LichtFeld Studio Version: 9f1138b2
 | [LICHT016](#licht016---selection-groups-and-related-selections-are-saved-and-restored) | selection groups and related selections are saved and restored | 🟢 | - |
 | [LICHT017](#licht017---transformations-on-splats-are-saved-and-restored) | transformations on splats are saved and restored | 🟢 | - |
 | [LICHT018](#licht018---licht-format-can-store-mesh-objedcts) | .licht format can store mesh objedcts | 🟢 | - |
-| [LICHT019](#licht019---save-project-after-recovery) | save project after recovery | - | - |
+| [LICHT019](#licht019---save-project-after-recovery) | save project after recovery | 🟢 | - |
+| [LICTH020](#licth020---recover-project-should-not-trigger-when-closing-normally) | recover project should not trigger when closing normally | 🔴 | Can be stuck in a loop |
+| [LICHT021](#licht021---application-asks-for-save-project-when-a-new-dataset-load-is-triggered-and-current-project-is-dirty) | Application asks for save project when a new dataset load is triggered and current project is "dirty" | 🔴 | When new dataset is dragged into LFS, it does not ask to save the previous project |
+| [LICHT022](#licht022---saved-project-is-visible-in-recent-projects) | saved project is visible in "Recent projects" | 🟢 | - |
+| [LICHT023](#licht023---application-asks-for-stop-and-save-project-when-exiting-application-while-training-is-in-progress) | Application asks for "stop and save project" when exiting application while training is in progress | 🟢 | - |
+| [LICHT024](#licht024---application-asks-for-overwrite-and-start-when-a-licht-project-already-exists-at-the-output-location) | Application asks for "overwrite and start" when a .licht project already exists at the output location | 🟢 | - |
+| [LICHT025](#licht025---loading-licht-file-through-drag-and-drop) | loading .licht file through drag and drop | 🟢 | - |
+| [LICHT026](#licht026---application-automatically-creates-a-project-file-in-the-defined-output-directory-when-training-is-started) | application automatically creates a project file in the defined output directory when training is started | 🟢 | - |
+| [LICHT027](#licht027---application-writes-to-licht-project-on-the-defined-checkpoints-and-at-the-end-of-the-training) | application writes to .licht project on the defined checkpoints and at the end of the training | 🟢 | - |
 
 ---
 
