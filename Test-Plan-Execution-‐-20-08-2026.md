@@ -468,6 +468,127 @@ Complexity: 2
 * load saved the project
 * confirm that the project is the state when saved
 
+---
+
+### LICTH020 - recover project should not trigger when closing normally
+
+Complexity: 3
+
+* open LFS
+* load a .ply
+* save the project
+* use the transform tools to move the .ply - this should trigger "autosave"
+* force quit the application externally
+* open the applcation
+* verify if the application prompts to recover the last known state
+* press escape to close the dialog (or choose "skip and create new project")
+* close LFS
+* open LFS
+* LFS should NOT ask for the recover (last known state was not an unexpected close)
+
+--- 
+
+### LICHT021 - Application asks for save project when a new dataset load is triggered and current project is "dirty"
+
+* open LFS
+* load a .ply
+* drop a dataset in LFS
+* application will prompt the user to "save, discard or cancel"  before the "load dataset" popup is shown
+* cancel and close LFS
+
+---
+
+### LICHT022 - saved project is visible in "Recent projects"
+
+* open LFS
+* load a .ply
+* save the project
+* close LFS
+* open LFS
+* confirm the saved project is visible in the "Recent projects" list
+
+--- 
+
+### LICHT023 - Application asks for "stop and save project" when exiting application while training is in progress
+
+when a training is in progress and application is closed, the application will ask the user for confirmation
+
+* open LFS
+* drop a dataset in LFS (make sure there is no output directory yet in this dataset folder)
+* accept default parameters
+* start training
+* pause training
+* stop training
+* close application
+* confirm the application shows a dialog box "stop and save", "discard and exit", cancel
+* confirm the application continues training when cancel is selected
+* confirm the application closes and does not save current training state when "discard and exit" is selected
+* confirm the application closes and saves current training state in the current project file when "stop and save" is selected
+
+--- 
+
+### LICHT024 - Application asks for "overwrite and start" when a .licht project already exists at the output location
+
+When a .licht project file already exists in the "output" directory, the application inform the user and ask confirmation before overwriting the file with new data.
+
+* open LFS
+* drop a dataset in LFS (make sure there is no output directory yet in this dataset folder)
+* accept default parameters
+* start training
+* pause training
+* stop training
+* close application, save when asked
+* open LFS
+* drop same dataset in LFS 
+* accept default parameters
+* start training
+* confirm the application shows a dialog with option to "overwrite and start" or "cancel"
+* press cancel, training will not start
+* start training
+* confirm the application shows a dialog with option to "overwrite and start" or "cancel"
+* confirm overwrite
+* confirm application starts training
+
+--- 
+
+### LICHT025 - loading .licht file through drag and drop
+
+
+* open LFS
+* load a .ply
+* save the project
+* close LFS
+* open LFS
+* drag and drop the saved project file in the application
+* confirm the project is loaded
+
+--- 
+
+### LICHT026 - application automatically creates a project file in the defined output directory when training is started
+
+
+* open LFS
+* drop a dataset in LFS (make sure there is no output directory yet in this dataset folder)
+* accept default parameters
+* start training
+* confirm the .licht project file is created in the selected output directory
+* pause training
+* stop training
+* close application, save when asked
+
+--- 
+
+### LICHT027 - application writes to .licht project on the defined checkpoints and at the end of the training
+
+* open LFS
+* drop a dataset in LFS (make sure there is no output directory yet in this dataset folder)
+* accept default parameters
+* change the number of iterations to 10000
+* remove existing save/eval steps
+* set 2 new eval steps: 1000 and 5000
+* start training
+* during training, confirm the .licht project is updating by monitoring log file and checking file timestamps
+
 
 
 TEST TEMPLATE
