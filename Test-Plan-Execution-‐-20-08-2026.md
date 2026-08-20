@@ -13,7 +13,7 @@ LichtFeld Studio Version: 9f1138b2
 | [LICHT004](#licht004---recover-project-is-triggered-when-after-unintentional-application-close-even-when-no-project-was-saved-previously) | Recover project is triggered when after unintentional application close, even when no project was saved previously | 🔴 | - |
 | [LICHT005](#licht005---start-training-after-saving-project) | Start training after saving project | 🟢 | - |
 | [LICHT006](#licht006---resume-training-after-saving-project) | Resume training after saving project | 🟢 | - |
-| [LICHT008](#licht008---licht-must-save-camera-training-state) | .licht must save camera training state | 🟠 | only saved when training is started, camera enabled/disabled is reset when training is reset |
+| [LICHT008](#licht008---licht-must-save-camera-training-state) | .licht must save camera training state | 🟠 | test 008.02 fails, camera enabled/disabled is not properly restored when the project is saved before training is tarted.  When a dataset is loaded that has not started training, the dataset is "reset".  And resetting a dataset also enables all disabled cams (maybe that should be improved?) |
 | [LICHT010](#licht010---training-parameters-are-retained-when-restoring-a-project) | training parameters are retained when restoring a project | 🟢 | - |
 | [LICHT011](#licht011---saving-multiple-projects-in-the-same-directory) | saving multiple projects in the same directory | 🟠 | save to new file works, overwriting an existing file does not work |
 | [LICHT012](#licht012---opening-a-project-file-that-is-no-longer-present-should-inform-the-user) | opening a project file that is no longer present should inform the user | 🟢 | - |
