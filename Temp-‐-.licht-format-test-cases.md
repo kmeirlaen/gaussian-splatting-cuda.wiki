@@ -5,29 +5,29 @@ Evaluate features introduced in this release
 
 | Test Case | Summary | Result | Notes |
 | --- | --- | --- | --- |
-| [TEST 1](#test-1---recover-project-is-triggered-after-unintentional-application-close) | Recover project is triggered after unintentional application close | - | - |
-| [TEST 2](#test-2---recover-project-is-not-triggered-when-after-intentional-application-close) | Recover project is NOT triggered when after intentional application close | - | - |
-| [TEST 3](#test-3---application-asks-for-save-project-upon-exit) | Application asks for save project upon exit | - | - |
-| [TEST 4](#test-4---recover-project-is-triggered-when-after-unintentional-application-close-even-when-no-project-was-saved-previously) | Recover project is triggered when after unintentional application close, even when no project was saved previously | - | - |
-| [TEST 5](#test-5---start-training-after-saving-project) | Start training after saving project | - | - |
-| [TEST 6](#test-6---resume-training-after-saving-project) | Resume training after saving project | - | - |
-| [TEST 7](#test-7---dont-autosave-a-project-when-stopping-training) | Dont autosave a project when stopping training | - | - |
-| [TEST 8](#test-8---licht-must-save-camera-training-state) | .licht must save camera training state | - | - |
-| [TEST 9](#test-9---application-saves-checkpoint-to-seperate-files) | application saves checkpoint to seperate files | - | - |
-| [TEST 10](#test-10---training-parameters-are-retained-when-restoring-a-project) | training parameters are retained when restoring a project | - | - |
-| [TEST 11](#test-11---saving-multiple-projects-in-the-same-directory) | saving multiple projects in the same directory | - | - |
-| [TEST 12](#test-12---opening-a-project-file-that-is-no-longer-present-should-inform-the-user) | opening a project file that is no longer present should inform the user | - | - |
-| [TEST 13](#test-13---opening-a-project-with-a-dataset-that-is-no-longer-present-should-inform-the-user) | opening a project with a dataset that is no longer present should inform the user | - | - |
-| [TEST 14](#test-14---when-no-project-is-loaded-yet-some-menu-items-should-be-disabled) | when no project is loaded yet, some menu items should be disabled | - | - |
-| [TEST 15](#test-15---the-panel-layout-and-view-is-saved-and-restored) | the panel layout and view is saved and restored | - | - |
-| [TEST 16](#test-16---selection-groups-and-related-selections-are-saved-and-restored) | selection groups and related selections are saved and restored | - | - |
-| [TEST 17](#test-17---transformations-on-splats-are-saved-and-restored) | transformations on splats are saved and restored | - | - |
-| [TEST 18](#test-18---licht-format-can-store-mesh-objedcts) | .licht format can store mesh objedcts | - | - |
-| [TEST 19](#test-19---save-project-after-recovery) | save project after recovery | - | - |
+| [LICHT001](#licht001---recover-project-is-triggered-after-unintentional-application-close) | Recover project is triggered after unintentional application close | - | - |
+| [LICHT002](#licht002---recover-project-is-not-triggered-when-after-intentional-application-close) | Recover project is NOT triggered when after intentional application close | - | - |
+| [LICHT003](#licht003---application-asks-for-save-project-upon-exit) | Application asks for save project upon exit | - | - |
+| [LICHT004](#licht004---recover-project-is-triggered-when-after-unintentional-application-close-even-when-no-project-was-saved-previously) | Recover project is triggered when after unintentional application close, even when no project was saved previously | - | - |
+| [LICHT005](#licht005---start-training-after-saving-project) | Start training after saving project | - | - |
+| [LICHT006](#licht006---resume-training-after-saving-project) | Resume training after saving project | - | - |
+| [LICHT007](#licht007---dont-autosave-a-project-when-stopping-training) | Dont autosave a project when stopping training | - | - |
+| [LICHT008](#licht008---licht-must-save-camera-training-state) | .licht must save camera training state | - | - |
+| [LICHT009](#licht009---application-saves-checkpoint-to-seperate-files) | application saves checkpoint to seperate files | - | - |
+| [LICHT010](#licht010---training-parameters-are-retained-when-restoring-a-project) | training parameters are retained when restoring a project | - | - |
+| [LICHT011](#licht011---saving-multiple-projects-in-the-same-directory) | saving multiple projects in the same directory | - | - |
+| [LICHT012](#licht012---opening-a-project-file-that-is-no-longer-present-should-inform-the-user) | opening a project file that is no longer present should inform the user | - | - |
+| [LICHT013](#licht013---opening-a-project-with-a-dataset-that-is-no-longer-present-should-inform-the-user) | opening a project with a dataset that is no longer present should inform the user | - | - |
+| [LICHT014](#licht014---when-no-project-is-loaded-yet-some-menu-items-should-be-disabled) | when no project is loaded yet, some menu items should be disabled | - | - |
+| [LICHT015](#licht015---the-panel-layout-and-view-is-saved-and-restored) | the panel layout and view is saved and restored | - | - |
+| [LICHT016](#licht016---selection-groups-and-related-selections-are-saved-and-restored) | selection groups and related selections are saved and restored | - | - |
+| [LICHT017](#licht017---transformations-on-splats-are-saved-and-restored) | transformations on splats are saved and restored | - | - |
+| [LICHT018](#licht018---licht-format-can-store-mesh-objedcts) | .licht format can store mesh objedcts | - | - |
+| [LICHT019](#licht019---save-project-after-recovery) | save project after recovery | - | - |
 
 ---
 
-### TEST 1 - Recover project is triggered after unintentional application close
+### LICHT001 - Recover project is triggered after unintentional application close
 
 When application is closed unintentionally, upon startup, the application will detect that it was closed unexpectedly and prompt the user to recover the last open state.
 
@@ -44,7 +44,7 @@ Complexity: 2
 * verify if the application prompts to recover the last known state
 ---
 
-### TEST 2 - Recover project is NOT triggered when after intentional application close
+### LICHT002 - Recover project is NOT triggered when after intentional application close
 
 When application is closed intentionally, upon loading a project, the application will not prompt the user to recover the last open state - the user has intentionally NOT saved the project and thus should not be prompted with the "recover" dialog.
 
@@ -63,7 +63,7 @@ Complexity: 2
 
 ---
 
-### TEST 3 - Application asks for save project upon exit
+### LICHT003 - Application asks for save project upon exit
 
 When user has been working inside LFS, when the application is closed, the application will prompt the user that changes have been made to the project and asks the user if they want to save or discard the project state, or cancel the exit operation.
 
@@ -78,7 +78,7 @@ Complexity: 1
 
 ---
 
-### TEST 4 - Recover project is triggered when after unintentional application close, even when no project was saved previously
+### LICHT004 - Recover project is triggered when after unintentional application close, even when no project was saved previously
 
 When application is closed unintentionally, upon startup, the application will detect that it was closed unexpectedly and prompt the user to recover the last open state, even if no project was saved before.
 
@@ -97,7 +97,7 @@ Complexity: 2
 
 ---
 
-### TEST 5 - Start training after saving project
+### LICHT005 - Start training after saving project
 
 After saving a project with training data, user must be able to start training.
 
@@ -116,7 +116,7 @@ Complexity: 2
 
 ---
 
-### TEST 6 - Resume training after saving project
+### LICHT006 - Resume training after saving project
 
 After saving a project during training , user must be able to resume training after loading the project.
 
@@ -137,7 +137,7 @@ Complexity: 2
 
 ---
 
-### TEST 7 - Dont autosave a project when stopping training
+### LICHT007 - Dont autosave a project when stopping training
 
 After stopping a training, the application must not autosave the project in order to avoid unintentional overwriting of projects.
 
@@ -164,7 +164,7 @@ Complexity: 3
 
 ---
 
-### TEST 8 - .licht must save camera training state
+### LICHT008 - .licht must save camera training state
 
 When loading a project file, the .licht format must save and restore the proper camera state (enabled/disabled, visible/hidden)
 
@@ -187,7 +187,7 @@ Complexity: 2
 
 ---
 
-### TEST 9 - application saves checkpoint to seperate files
+### LICHT009 - application saves checkpoint to seperate files
 
 When performing a training, the application allows defining of automated "checkpoints" that are saved to a seperate files from which training can be resumed.
 
@@ -215,7 +215,7 @@ Complexity: 2
 
 ---
 
-### TEST 10 - training parameters are retained when restoring a project
+### LICHT010 - training parameters are retained when restoring a project
 
 After restoring a project, the training parameters must match the training parameters when the project file was saved
 
@@ -237,7 +237,7 @@ Complexity: 2
 
 ---
 
-### TEST 11 - saving multiple projects in the same directory
+### LICHT011 - saving multiple projects in the same directory
 
 When working in a project, it should be possible to save different versions of the project using different file names.
 
@@ -257,7 +257,7 @@ Complexity: 2
 
 ---
 
-### TEST 12 - opening a project file that is no longer present should inform the user
+### LICHT012 - opening a project file that is no longer present should inform the user
 
 When loading a project through the "recent projects" list, when the .licht file is no longer present, the application should inform the user that the project file was not found and present user with option to "remove from recent list" or "cancel opening".
 
@@ -280,7 +280,7 @@ Complexity: 2
 
 ---
 
-### TEST 13 - opening a project with a dataset that is no longer present should inform the user
+### LICHT013 - opening a project with a dataset that is no longer present should inform the user
 
 When loading a project with training data, when the training data is no longer present at the referenced location, the application should inform the user upon opening the file and ask to relocate the dataset.  
 The user is able to select a new directory for the data.  Relocation should be the folder containing the missing data in the same folder structure vs the required data.  If the folder structure does not match,
@@ -306,7 +306,7 @@ Complexity: 2
 
 ---
 
-### TEST 14 - when no project is loaded yet, some menu items should be disabled
+### LICHT014 - when no project is loaded yet, some menu items should be disabled
 
 when no project is loaded yet, some menu items should be disabled
 * compact project
@@ -332,7 +332,7 @@ Complexity: 2
 
 ---
 
-### TEST 15 - the panel layout and view is saved and restored
+### LICHT015 - the panel layout and view is saved and restored
 
 when a project is saved and then loaded again, the camera view and panel layout that existed are restored upon opening the project.
 
@@ -361,7 +361,7 @@ Complexity: 2
 
 ---
 
-### TEST 16 - selection groups and related selections are saved and restored
+### LICHT016 - selection groups and related selections are saved and restored
 
 when a project is saved and then loaded again, the selection groups and related selections are saved and restored upon opening the project.
 
@@ -386,7 +386,7 @@ Complexity: 2
 
 ---
 
-### TEST 17 - transformations on splats are saved and restored
+### LICHT017 - transformations on splats are saved and restored
 
 when manipulating .ply data and saving a project, the related transformations are saved and restored up opening the project.
 
@@ -412,7 +412,7 @@ Complexity: 2
 
 ---
 
-### TEST 18 - .licht format can store mesh objedcts
+### LICHT018 - .licht format can store mesh objedcts
 
 LichtFeld can be used to view meshes. These meshes can be stored in the .licht format.
 
@@ -434,7 +434,7 @@ Complexity: 2
 
 ---
 
-### TEST 19 - save project after recovery
+### LICHT019 - save project after recovery
 
 After recovery of a project, check if the project can be saved again normally.
 
