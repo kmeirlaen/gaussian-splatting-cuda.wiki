@@ -13,7 +13,6 @@ LichtFeld Studio Version: 9f1138b2
 | [LICHT004](#licht004---recover-project-is-triggered-when-after-unintentional-application-close-even-when-no-project-was-saved-previously) | Recover project is triggered when after unintentional application close, even when no project was saved previously | 🔴 | - |
 | [LICHT005](#licht005---start-training-after-saving-project) | Start training after saving project | 🟢 | - |
 | [LICHT006](#licht006---resume-training-after-saving-project) | Resume training after saving project | 🟢 | - |
-| [LICHT007](#licht007---dont-autosave-a-project-when-stopping-training) | Dont autosave a project when stopping training | 🟠 | There is a popup, see discord for clarification |
 | [LICHT008](#licht008---licht-must-save-camera-training-state) | .licht must save camera training state | 🟠 | only saved when training is started, camera enabled/disabled is reset when training is reset |
 | [LICHT010](#licht010---training-parameters-are-retained-when-restoring-a-project) | training parameters are retained when restoring a project | 🟢 | - |
 | [LICHT011](#licht011---saving-multiple-projects-in-the-same-directory) | saving multiple projects in the same directory | 🟠 | save to new file works, overwriting an existing file does not work |
@@ -146,9 +145,11 @@ Complexity: 2
 
 ---
 
-### LICHT007 - Dont autosave a project when stopping training
+### LICHT007 - Dont autosave a project when stopping training - ABSOLETE
 
 After stopping a training, the application must not autosave the project in order to avoid unintentional overwriting of projects.
+
+ABSOLETE - application will now ask for overwriting intentionally but with confirmation of the user - covered in different test case
 
 Refs: [#1644](https://github.com/MrNeRF/LichtFeld-Studio/issues/1644) 
 
@@ -196,9 +197,11 @@ Complexity: 2
 
 ---
 
-### LICHT009 - application saves checkpoint to seperate files
+### LICHT009 - application saves checkpoint to seperate files - ABSOLETE
 
 When performing a training, the application allows defining of automated "checkpoints" that are saved to a seperate files from which training can be resumed.
+
+ABSOLETE - no longer saves in different files, everything is stored in the .licht format, covered in other test
 
 Refs: [#1648](https://github.com/MrNeRF/LichtFeld-Studio/issues/1648)
 
